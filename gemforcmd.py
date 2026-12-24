@@ -7,12 +7,16 @@ else:
 if len(upt)<3:
    quit()
 
-import google.generativeai as genai
-geminikey = "your ai key"
-genai.configure(api_key=geminikey)
-model = genai.GenerativeModel('gemini-2.0-flash-001')
+aicontext = "reply only in minimalistic format, only relevant main answer."
+com = upt + aicontext
+from google import genai
 
-response = model.generate_content(upt)
-print(response.text)
+client = genai.Client(api_key="your key")
+
+interaction = client.interactions.create(
+    model="gemini-helium",
+    input=com
+)
+print(interaction.output_text)
 
 input("")
